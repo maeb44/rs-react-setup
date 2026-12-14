@@ -6,7 +6,7 @@
   gap: 10px;
 }
 .city-input {
-  width: 400px;
+  max-width: 400px;
   height: 45px;
   font-size: 20px;
   padding: 6px;
@@ -14,4 +14,8 @@
 .city-loading {
   flex: 1;
   font-size: 20px;
+}
+.city-empty {
+  flex: 1;
+  font-size: 22px;
 }

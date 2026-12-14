@@ -1,0 +1,17 @@
+.city-input-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.city-input {
+  width: 400px;
+  height: 45px;
+  font-size: 20px;
+  padding: 6px;
+}
+.city-loading {
+  flex: 1;
+  font-size: 20px;
+}

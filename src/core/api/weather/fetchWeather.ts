@@ -1,6 +1,11 @@
 import type { units } from './weather.dbo';
 
-export async function fetchWeather(latitude: number, longitude: number, unit: units) {
+export async function fetchWeather(
+  latitude: number,
+  longitude: number,
+  unit: units,
+  signal: AbortSignal,
+) {
   const params = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
@@ -12,13 +17,20 @@ export async function fetchWeather(latitude: number, longitude: number, unit: un
     params.set('temperature_unit', 'fahrenheit');
     params.set('precipitation_unit', 'inch');
   }
-  const url = `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
-  const response = await fetch(url);
-  const httpStatus = response.status;
-  if (httpStatus !== 200) {
-    throw new Error(`HTTP ${httpStatus}`);
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
+    const response = await fetch(url, { signal });
+    const httpStatus = response.status;
+    if (httpStatus !== 200) {
+      throw new Error(`HTTP ${httpStatus}`);
+    }
+    const data: unknown = await response.json();
+    return data;
+  } catch (error) {
+    if (signal.aborted || (error instanceof Error && error.name === 'AbortError')) {
+      return null;
+    }
+
+    throw error;
   }
-  console.log(url);
-  const data: unknown = await response.json();
-  return data;
 }

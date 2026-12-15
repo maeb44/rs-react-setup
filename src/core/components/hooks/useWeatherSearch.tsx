@@ -40,7 +40,7 @@ export function useWeatherSearch(onWeatherChange: (weather: weatherProps | null)
         const weatherResponse = await fetchWeather(latitude, longitude, units, signal);
         if (signal.aborted) return;
         const data = getWeatherbyRaw(weatherResponse);
-        onWeatherChange(data === null ? null : { ...data, name, units });
+        onWeatherChange(data === null ? null : { ...data, name, units, longitude, latitude });
       } catch (error) {
         if (!signal.aborted) console.error('Ошибка при загрузке погоды:', error);
       } finally {

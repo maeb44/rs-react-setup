@@ -3,7 +3,7 @@ import './InputCity.css';
 import type { weatherProps } from '../cityCard/cityCard';
 import { UnitsSelector } from './unitsSelector/unitsSelector';
 import { type units as Units } from '../../api/weather/weather.dbo';
-import { useWeatherSearch } from './useWeatherSearch';
+import { useWeatherSearch } from '../hooks/useWeatherSearch';
 
 interface InputCityProps {
   onWeatherChange: (weather: weatherProps | null) => void;

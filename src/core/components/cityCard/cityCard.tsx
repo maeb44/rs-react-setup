@@ -1,18 +1,24 @@
+import type { SavedLocation } from '../../../App';
 import { type weatherResponse } from '../../api/weather/weather.dbo';
 import type { units } from '../../api/weather/weather.dbo';
+import { onSave } from '../../utils/onSave';
 import './cityCard.css';
 
 export interface weatherProps extends weatherResponse {
   name: string;
+  latitude: number;
+  longitude: number;
   units: units;
 }
 
 interface CityCardProps {
   weather: weatherProps;
+  setSavedLocation: (location: SavedLocation) => void;
 }
 
-export function CityCard({ weather }: CityCardProps) {
+export function CityCard({ weather, setSavedLocation }: CityCardProps) {
   const units = weather.units;
+
   return (
     <div className="city-card">
       <div className="city-card__header">
@@ -30,6 +36,9 @@ export function CityCard({ weather }: CityCardProps) {
         <span>
           Ветер: {weather.windSpeed} {units === 'metric' ? 'km/h' : 'mph'}
         </span>
+        <button className="save-btn" onClick={() => setSavedLocation(onSave(weather))}>
+          save
+        </button>
       </div>
     </div>
   );

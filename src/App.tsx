@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { CityCard, type weatherProps } from './core/components/cityCard/cityCard';
 import { InputCity } from './core/components/input/InputCity';
-import { ErrorBoundary } from './core/components/ErrorBoundary';
-import { CrushButton } from './core/components/CrushButton';
+import { ErrorBoundary } from './core/error/ErrorBoundary';
+import { CrushButton } from './core/error/CrushButton';
 import { SavedCards } from './core/components/savedCards/savedCards';
 import { useSavedLocations } from './core/components/hooks/useSavedLocation';
 

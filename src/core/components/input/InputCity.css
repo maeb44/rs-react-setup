@@ -11,6 +11,36 @@
   font-size: 20px;
   padding: 6px;
 }
+.city-btn {
+  min-height: 45px;
+  padding: 8px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: #4b69ba;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.city-btn:hover {
+  background-color: #1e40af;
+}
+
+.city-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+.city-btn:active {
+  background-color: #1e3a8a;
+}
+.city-form {
+  display: flex;
+  gap: 20px;
+}
+
 .city-loading {
   flex: 1;
   font-size: 20px;

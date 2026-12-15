@@ -1,0 +1,39 @@
+.saved-card__wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 16px;
+  width: 100%;
+}
+.city-card.saved-card {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface);
+}
+.saved-card .city-card__temperature {
+  font-size: 2rem;
+}
+.saved-card .btn-wrapper button {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #f0f7ff;
+  color: var(--accent);
+  font: inherit;
+}
+.saved-card .btn-wrapper button:not(:disabled):hover {
+  background: #dceeff;
+  cursor: pointer;
+}
+.saved-card .btn-wrapper button:disabled {
+  opacity: 0.65;
+}
+.saved-card .btn-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+.saved-card .city-card__error {
+  margin: 8px 0 0;
+  color: #b91c1c;
+}

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "pnpm build --base=/rs-react-setup/ && node -e \"require('node:fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
     "preview": "vite preview",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",

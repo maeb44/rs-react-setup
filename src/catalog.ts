@@ -20,14 +20,15 @@ export function query(page: number, search: string) {
 
 export async function listLoader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
+  const path = '/' + url.pathname.slice(import.meta.env.BASE_URL.length);
   const search = url.searchParams.get('search')?.trim() ?? '';
   const raw = Number(url.searchParams.get('page'));
   const page = Number.isSafeInteger(raw) && raw > 0 ? raw : 1;
-  if (url.search !== query(page, search)) throw redirect(url.pathname + query(page, search));
+  if (url.search !== query(page, search)) throw redirect(path + query(page, search));
   const params = new URLSearchParams({ page: String(page), name: search });
   const response = await fetch(endpoint + '?' + params, { signal: request.signal });
   if (response.status === 404) {
-    if (page > 1) throw redirect(url.pathname + query(1, search));
+    if (page > 1) throw redirect(path + query(1, search));
     return { page, search, info: { pages: 0, count: 0 }, results: [] };
   }
   if (!response.ok) throw response;

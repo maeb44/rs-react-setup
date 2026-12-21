@@ -66,3 +66,11 @@
 ## Why add a Netlify rewrite?
 
 Clicking a profile link inside the app lets React Router handle the URL. Refreshing that same profile sends the path to the host first. The rewrite serves `index.html` at that path so the router can restore the profile or render the app’s own 404 page.
+
+## 2026-12-21 — GitHub Pages deployment
+
+- **Did:** Selected the existing GitHub Pages project URL for the catalog.
+- **Options considered:** Publish under /routing/ alongside the weather app or replace it at the project root. Both share one 404.html (TASK.md, Technical Requirements §5).
+- **Decision & justification:** Replace the weather app (“вместо погоды”). Justification still owed.
+- **Concepts explained:** GitHub Pages serves the fallback document with HTTP 404 on direct visits to nested routes.
+- **TODO:** Verify the published catalog and direct profile links.
